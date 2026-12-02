@@ -1,0 +1,6 @@
+Source repository: https://github.com/anthropics/skills
+Source path: skills/pptx
+Commit SHA: e4bb5d960d87126ff3b3a8af1a104b7db67560ba
+Commit message: Update docx, pptx and xlsx skills: zipfile unpack, zip -y, validate.py and soffice.py fixes (#2221)
+Committed: 2026-11-16T14:22:47Z (GitHub)
+Download: https://codeload.github.com/anthropics/skills/tar.gz/e4bb5d960d87126ff3b3a8af1a104b7db67560ba
