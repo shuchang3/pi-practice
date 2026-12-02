@@ -1,8 +1,8 @@
-1.
+1.S1-显示当前环境依赖的各个版本
 
 ![S1](image/S1-显示当前环境依赖的各个版本.png)
 
-2.
+2.S2-显示当前目录、远端地址、分支和提交编号
 
 ![S2](image/S2-显示当前目录、远端地址、分支和提交编号.png)
 
@@ -30,15 +30,15 @@ telemetry → schema → chord → tui → codemode → mcp
 → ai → durable → env → agent → coding-agent
 
 
-4.
+4.S4-显示安装结束的输出结果
 
 ![S4](image/S4-显示安装结束的输出结果.png)
 
-5.
+5.S5-完整构建
 
 ![S5](image/S5-完整构建.png)
 
-6.
+6.S6-Pi界面自己的提示词和实际模型回复
 
 问题：本次如何确保运行的是本地源码？
 
@@ -68,7 +68,7 @@ packages/coding-agent/src/cli.ts
 
 当前包的 package.json 将 pi 命令指向了 dist/bundle/cli.js，所以它也是正式安装后使用的命令入口。
 
-![S3](image/S6-Pi 界面、自己的提示词和实际模型回复.png)
+![S6](image/S6-Pi界面自己的提示词和实际模型回复.png)
 
-![S3](image/S6-启动命令.png)
+![S6](image/S6-启动命令.png)
 
