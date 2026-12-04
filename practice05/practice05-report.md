@@ -35,65 +35,30 @@
 
 
 ```mermaid
-
 sequenceDiagram
+    participant U as 用户
+    participant S as AgentSession
+    participant A as Agent
+    participant M as Model
+    participant R as ReadTool
+    participant F as FileSystem
 
-&#x20;   actor U as 用户
-
-&#x20;   participant S as 交互与会话层
-
-&#x20;   participant A as Agent 执行层
-
-&#x20;   participant M as 模型请求层
-
-&#x20;   participant R as read 工具
-
-
-
-&#x20;   U->>S: 输入读取 handoff.txt 的请求
-
-&#x20;   S->>S: editor.onSubmit → AgentSession.prompt()
-
-&#x20;   S->>A: Agent.prompt()
-
-&#x20;   A->>A: agentLoop() → runLoop()
-
-&#x20;   loop 存在工具调用时继续请求模型
-
-&#x20;       A->>M: streamAssistantResponse() → streamFunction()
-
-&#x20;       M->>M: Provider 适配器向远端模型发送请求
-
-&#x20;       M->>M: 接收远端模型的流式响应
-
-&#x20;       M-->>A: assistant message
-
-&#x20;       opt 返回 read 工具调用
-
-&#x20;           A->>A: executeToolCalls()
-
-&#x20;           A->>R: prepared.tool.execute()
-
-&#x20;           R->>R: resolveReadPathAsync() → ops.access()
-
-&#x20;           R->>R: selectLinesFromStream() / ops.createReadStream()
-
-&#x20;           Note right of R: readLocalFileChunks(): fsOpen → handle.createReadStream()
-
-&#x20;           R-->>A: 文件文本 content
-
-&#x20;           A->>A: createToolResultMessage()，加入上下文
-
-&#x20;       end
-
-&#x20;       A-->>S: message\_update / message\_end
-
-&#x20;       S-->>U: 更新终端回复
-
-&#x20;   end
-
-&#x20;   A-->>S: agent\_end
-
+    U->>S: 输入读取文件的请求
+    S->>A: Agent.prompt()
+    A->>A: agentLoop()
+    A->>M: streamAssistantResponse()
+    M-->>A: 返回 read 工具调用
+    A->>A: executeToolCalls()
+    A->>R: tool.execute()
+    R->>R: resolveReadPathAsync()
+    R->>F: ops.createReadStream()
+    F-->>R: 返回文件内容
+    R-->>A: 返回工具执行结果
+    A->>A: createToolResultMessage()
+    A->>M: 携带工具结果再次请求模型
+    M-->>A: 返回最终回答
+    A-->>S: 发送消息事件
+    S-->>U: 显示最终回复
 ```
 
 
@@ -152,33 +117,19 @@ node .\\packages\\coding-agent\\dist\\cli.js -c
 
 
 ```mermaid
-
 flowchart TD
-
-&#x20;   A\["A 阶段结束：Pi 已读取并回答启动命令"]
-
-&#x20;   A --> B\["退出 Pi，使用 -c 重启"]
-
-&#x20;   A --> C\["输入 /new"]
-
-&#x20;   B --> D\["打开原 JSONL 会话文件"]
-
-&#x20;   D --> E\["SessionManager 恢复历史消息"]
-
-&#x20;   C --> F\["创建新会话，聊天历史为空"]
-
-&#x20;   E --> G\["输入 README 启动说明请求"]
-
-&#x20;   F --> H\["输入相同请求"]
-
-&#x20;   G --> I\["历史消息 + 本次提问"]
-
-&#x20;   H --> J\["仅本次聊天提问，不含 A 阶段历史"]
-
-&#x20;   I --> K\["请求模型：可利用原启动命令"]
-
-&#x20;   J --> L\["请求模型：缺少原启动命令"]
-
+    A["A 阶段结束：Pi 已读取并回答启动命令"]
+    A --> B["退出 Pi，使用 -c 重启"]
+    A --> C["输入 /new"]
+    B --> D["打开原 JSONL 会话文件"]
+    D --> E["SessionManager 恢复历史消息"]
+    C --> F["创建新会话，聊天历史为空"]
+    E --> G["输入 README 启动说明请求"]
+    F --> H["输入相同请求"]
+    G --> I["历史消息 + 本次提问"]
+    H --> J["仅本次聊天提问，不含 A 阶段历史"]
+    I --> K["请求模型：可利用原启动命令"]
+    J --> L["请求模型：缺少原启动命令"]
 ```
 
 
